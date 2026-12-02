@@ -1,0 +1,68 @@
+# ─── Yocto build output ───────────────────────────────────────────────────────
+build/
+sstate-cache/
+downloads/
+
+# ─── KAS artefacts ────────────────────────────────────────────────────────────
+.kas-cache/
+
+# ─── Yocto / BitBake generated files ─────────────────────────────────────────
+# Cloned upstream layers (managed by KAS, never edited by hand)
+layers/
+
+# meta/sequoia-configuration and meta/sequoia-instrumentation are nested
+# clones with their own upstream (soccentric-sequoia/Sequoia-Configuration.git,
+# soccentric-sequoia/Sequoia-Instrumentation.git), fetched by kas — never
+# tracked here. (This repo's own layer content stays at the repo root — see
+# CLAUDE.md's "Architecture note".)
+meta/*
+
+# BitBake lock and pseudo database
+bitbake.lock
+pseudodone
+
+# SDK installers
+deploy/**/*.sh
+
+# Compiled Python
+*.pyc
+*.pyo
+__pycache__/
+
+# ─── Docker artefacts ─────────────────────────────────────────────────────────
+docker/**/*.tar
+docker/**/*.tar.gz
+docker/sdk/sdk.sh
+docker/esdk/esdk.sh
+
+# ─── SD card images (large) ───────────────────────────────────────────────────
+*.wic
+*.wic.bz2
+*.wic.bmap
+*.img
+*.img.bz2
+
+# ─── OTA / SWU artefacts ──────────────────────────────────────────────────────
+*.swu
+*.swu.sig
+
+# SWUpdate signing keys — NEVER commit private keys
+swupdate/keys/swupdate-private.pem
+**/*.pem
+**/*.key
+!recipes-swupdate/sequoia-swupdate-config/files/swupdate-public.pem
+
+# ─── Editor / IDE ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+
+deploy/
+kas-container
