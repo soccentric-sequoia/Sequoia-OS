@@ -12,7 +12,7 @@ repos:
   # sequoia-image.bb.
   sequoia-instrumentation:
     url: https://github.com/soccentric-sequoia/Sequoia-Instrumentation.git
-    branch: develop
+    branch: master
     path: meta/sequoia-instrumentation
     layers:
       yocto:
